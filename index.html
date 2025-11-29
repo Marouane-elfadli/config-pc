@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>PC Config Online</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #1e1e1e; color: #fff; text-align: center; }
+    .info { margin: 20px; padding: 10px; border: 1px solid #555; border-radius: 10px; display: inline-block; }
+</style>
+</head>
+<body>
+<h1>Configuration PC en temps réel</h1>
+<div id="config" class="info"></div>
+
+<script>
+const ws = new WebSocket('ws://localhost:3000');
+const configDiv = document.getElementById('config');
+
+ws.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    configDiv.innerHTML = `
+        <p><strong>CPU:</strong> ${data.cpu} (${data.cores} cores à ${data.speed} GHz)</p>
+        <p><strong>Mémoire:</strong> ${data.memUsed} / ${data.memTotal}</p>
+        <p><strong>OS:</strong> ${data.os}</p>
+        <p><strong>Température CPU:</strong> ${data.temp}</p>
+        <p><strong>Uptime:</strong> ${Math.floor(data.uptime/3600)}h ${Math.floor((data.uptime%3600)/60)}m</p>
+    `;
+};
+</script>
+</body>
+</html>
